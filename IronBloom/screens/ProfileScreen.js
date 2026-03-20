@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 // TextInput is the component that lets users type into a field
 import { View, Text, ScrollView, StyleSheet, TextInput, TouchableOpacity } from 'react-native';
 
-const COLORS = {
+const colors = {
   primary: '#2D4A3E',
   background: '#FAF8F4',
   card: '#FFFFFF',
@@ -56,7 +56,7 @@ export default function ProfileScreen() {
           <TextInput
             style={styles.input}
             placeholder="Enter your name"
-            placeholderTextColor={COLORS.subtext}
+            placeholderTextColor={colors.subtext}
             value={name}                  // Controlled input — tied to state
             onChangeText={(text) => {     // Fires every time user types a character
               setName(text);
@@ -72,7 +72,7 @@ export default function ProfileScreen() {
           <TextInput
             style={styles.input}
             placeholder="Enter your age"
-            placeholderTextColor={COLORS.subtext}
+            placeholderTextColor={colors.subtext}
             keyboardType="numeric"        // Shows number pad on mobile
             value={age}
             onChangeText={(text) => {
@@ -110,11 +110,11 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background },
+  container: { flex: 1, backgroundColor: colors.background },
 
   // Header
   header: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     padding: 32,
     paddingTop: 64,
     paddingBottom: 36,
@@ -164,14 +164,14 @@ const styles = StyleSheet.create({
   sectionLabel: {
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.subtext,
+    color: colors.subtext,
     letterSpacing: 2,
     marginBottom: 12,
   },
 
   // Form card
   card: {
-    backgroundColor: COLORS.card,
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 20,
     shadowColor: '#000',
@@ -183,30 +183,30 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.subtext,
+    color: colors.subtext,
     letterSpacing: 1,
     marginBottom: 8,
   },
   input: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     paddingVertical: 10,
     fontWeight: '500',
   },
   fieldDivider: {
     height: 1,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
     marginVertical: 14,
   },
 
   // Save button
   saveBtn: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 16,
     paddingVertical: 18,
     alignItems: 'center',
     marginTop: 14,
-    shadowColor: COLORS.primary,
+    shadowColor: colors.primary,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 12,
@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   savedMsg: {
     textAlign: 'center',
     marginTop: 16,
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -235,13 +235,13 @@ const styles = StyleSheet.create({
   aboutTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: colors.primary,
     letterSpacing: 0.5,
     marginBottom: 8,
   },
   aboutText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 22,
     opacity: 0.8,
   },

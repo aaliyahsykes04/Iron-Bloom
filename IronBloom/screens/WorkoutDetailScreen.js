@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 
-const COLORS = {
+const colors = {
   primary: '#2D4A3E',
   background: '#FAF8F4',
   card: '#FFFFFF',
@@ -12,7 +12,7 @@ const COLORS = {
 
 // route.params contains the workout object passed from the previous screen
 export default function WorkoutDetailScreen({ route, navigation }) {
-  const { workout } = route.params;
+  const { workouts } = route.params;
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 50 }}>
@@ -26,18 +26,18 @@ export default function WorkoutDetailScreen({ route, navigation }) {
 
         {/* Category badge */}
         <View style={styles.tag}>
-          <Text style={styles.tagText}>{workout.category.toUpperCase()}</Text>
+          <Text style={styles.tagText}>{workouts.category.toUpperCase()}</Text>
         </View>
 
-        <Text style={styles.headerTitle}>{workout.title}</Text>
-        <Text style={styles.headerMeta}>{workout.duration} · {workout.level}</Text>
+        <Text style={styles.headerTitle}>{workouts.title}</Text>
+        <Text style={styles.headerMeta}>{workouts.duration} · {workouts.level}</Text>
       </View>
 
       {/* About section */}
       <View style={styles.section}>
         <Text style={styles.sectionLabel}>ABOUT</Text>
         <View style={styles.card}>
-          <Text style={styles.bodyText}>{workout.description}</Text>
+          <Text style={styles.bodyText}>{workouts.description}</Text>
         </View>
       </View>
 
@@ -47,7 +47,7 @@ export default function WorkoutDetailScreen({ route, navigation }) {
         <View style={styles.tipCard}>
           {/* Light bulb icon as a visual accent */}
           <Text style={styles.tipIcon}>💡</Text>
-          <Text style={styles.bodyText}>{workout.tips}</Text>
+          <Text style={styles.bodyText}>{workouts.tips}</Text>
         </View>
       </View>
 
@@ -56,7 +56,7 @@ export default function WorkoutDetailScreen({ route, navigation }) {
         <Text style={styles.sectionLabel}>EXERCISES</Text>
 
         {/* Loop through the exercises array */}
-        {workout.exercises.map((ex, index) => (
+        {workouts.exercises.map((ex, index) => (
           <View key={index} style={styles.exerciseRow}>
             {/* Number circle — borderRadius half of width/height makes it round */}
             <View style={styles.exerciseNum}>
@@ -67,10 +67,10 @@ export default function WorkoutDetailScreen({ route, navigation }) {
         ))}
       </View>
 
-      {/* Start workout button */}
+      {/* Start workouts button */}
       <View style={styles.buttonContainer}>
         <TouchableOpacity style={styles.startBtn}>
-          <Text style={styles.startBtnText}>Begin Workout  ▶</Text>
+          <Text style={styles.startBtnText}>Begin workouts  ▶</Text>
         </TouchableOpacity>
       </View>
 
@@ -79,11 +79,11 @@ export default function WorkoutDetailScreen({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background },
+  container: { flex: 1, backgroundColor: colors.background },
 
   // Header
   header: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     padding: 28,
     paddingTop: 64,
     paddingBottom: 36,
@@ -130,14 +130,14 @@ const styles = StyleSheet.create({
   sectionLabel: {
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.subtext,
+    color: colors.subtext,
     letterSpacing: 2,
     marginBottom: 12,
   },
 
   // Cards
   card: {
-    backgroundColor: COLORS.card,
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 20,
     shadowColor: '#000',
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
   },
   bodyText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 22,
     opacity: 0.8,
     flex: 1,
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   exerciseRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.card,
+    backgroundColor: colors.card,
     borderRadius: 12,
     padding: 16,
     marginBottom: 8,
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,           // Half of width/height = perfect circle
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 14,
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
   },
   exerciseName: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
   },
 
@@ -206,11 +206,11 @@ const styles = StyleSheet.create({
     paddingTop: 28,
   },
   startBtn: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 16,
     paddingVertical: 18,
     alignItems: 'center',
-    shadowColor: COLORS.primary,
+    shadowColor: colors.primary,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 12,

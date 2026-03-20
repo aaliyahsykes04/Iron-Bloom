@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { goals } from '../data/mockData';
 
-const COLORS = {
+const colors = {
   primary: '#2D4A3E',
   background: '#FAF8F4',
   card: '#FFFFFF',
@@ -88,10 +88,10 @@ export default function GoalSettingScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background },
+  container: { flex: 1, backgroundColor: colors.background },
 
   header: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     padding: 32,
     paddingTop: 64,
     paddingBottom: 36,
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
   },
   introText: {
     fontSize: 13,
-    color: COLORS.subtext,
+    color: colors.subtext,
     letterSpacing: 0.2,
   },
 
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
 
   // Goal cards
   goalCard: {
-    backgroundColor: COLORS.card,
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 18,
     marginBottom: 10,
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   goalCardActive: {
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     backgroundColor: '#F0F7F4', // Very light green tint when selected
   },
   goalIndex: {
@@ -160,23 +160,23 @@ const styles = StyleSheet.create({
   goalIndexText: {
     fontSize: 12,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   goalText: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
     flex: 1, // Takes up remaining space, pushes checkmark to the right
   },
   goalTextActive: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '700',
   },
   checkCircle: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -192,11 +192,11 @@ const styles = StyleSheet.create({
     paddingTop: 20,
   },
   saveBtn: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 16,
     paddingVertical: 18,
     alignItems: 'center',
-    shadowColor: COLORS.primary,
+    shadowColor: colors.primary,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 12,
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
   savedMsg: {
     textAlign: 'center',
     marginTop: 16,
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 14,
     fontWeight: '600',
   },

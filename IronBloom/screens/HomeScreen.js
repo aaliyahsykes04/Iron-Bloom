@@ -21,7 +21,7 @@ export default function HomeScreen ({navigation}) {
     return (
         <ScrollView style= {styles.container} contentContainerStyle = {{paddingBottom:30}}>
 
-            {/* hearder section */}
+            {/* header section */}
             <View style= {styles.header}>
                 <Text style= {styles.appName}> IRON BLOOM</Text>
                 <Text style= {styles.greeting}>WELCOME LADIES</Text>
@@ -47,7 +47,7 @@ export default function HomeScreen ({navigation}) {
 
                 <Text style= {styles.featuredTitle}>{featuredWorkout.title}</Text>
                 <Text style= {styles.featuredMeta}>{featuredWorkout.duration} . {featuredWorkout.category}</Text>
-                <Text styles= {styles.featuredDesc}>{featuredWorkout.description}</Text>
+                <Text style= {styles.featuredDesc}>{featuredWorkout.description}</Text>
 
                 {/*Start Button*/}
                 <View style= {styles.section}>

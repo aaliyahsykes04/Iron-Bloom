@@ -57,28 +57,28 @@ export default function WorkoutLibraryScreen ({ navigation }) {
 
       {/* Workout cards */}
       <View style={styles.list}>
-        {filtered.map((workout) => (
+        {filtered.map((workouts) => (
           <TouchableOpacity
-            key={workout.id}
+            key={workouts.id}
             style={styles.card}
-            onPress={() => navigation.navigate('WorkoutDetail', { workout })}
+            onPress={() => navigation.navigate('WorkoutDetail', { workouts })}
           >
             <View style={styles.cardHeader}>
               {/* Category badge */}
               <View style={styles.cardBadge}>
-                <Text style={styles.badgeText}>{workout.category.toUpperCase()}</Text>
+                <Text style={styles.badgeText}>{workouts.category.toUpperCase()}</Text>
               </View>
-              <Text style={styles.cardDuration}>{workout.duration}</Text>
+              <Text style={styles.cardDuration}>{workouts.duration}</Text>
             </View>
 
-            <Text style={styles.cardTitle}>{workout.title}</Text>
-            <Text style={styles.cardLevel}>{workout.level}</Text>
+            <Text style={styles.cardTitle}>{workouts.title}</Text>
+            <Text style={styles.cardLevel}>{workouts.level}</Text>
 
             {/* Divider line */}
             <View style={styles.divider} />
 
             {/* Description with 2 line limit */}
-            <Text style={styles.cardDesc} numberOfLines={2}>{workout.description}</Text>
+            <Text style={styles.cardDesc} numberOfLines={2}>{workouts.description}</Text>
           </TouchableOpacity>
         ))}
       </View>
