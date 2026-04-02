@@ -98,6 +98,7 @@ const styles = StyleSheet.create({
     padding: 32,
     paddingTop: 64,
     paddingBottom: 36,
+    alignItems: 'center',
   },
   appName: {
     fontSize: 13,

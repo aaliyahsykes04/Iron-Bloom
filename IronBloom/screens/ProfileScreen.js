@@ -11,6 +11,10 @@ const colors = {
   border: '#EDE8E0',
 };
 
+//Set the days of the week 
+const days = ['Sun' ,'Mon', 'Tues', 'Wed', 'Thur' ,'Fri' ,'Sat'];
+
+
 export default function ProfileScreen() {
 
   // State for the name text field — empty string = blank input
@@ -18,6 +22,12 @@ export default function ProfileScreen() {
 
   // State for the age text field
   const [age, setAge] = useState('');
+
+  //State for the email text field
+  const [email, setEmail]= useState('');
+
+  //State for the availability 'text' field
+  const [selectedDays,setSelectedDays] = useState([]);
 
   // Tracks if the user has saved — used to show confirmation and update header
   const [saved, setSaved] = useState(false);
@@ -27,6 +37,15 @@ export default function ProfileScreen() {
     if (name.trim()) setSaved(true);
   };
 
+  {/*if the day is already selected, remove it, if its not selected add it*/}
+
+  const toggleDay = (day) => {
+    if (selectedDays.includes(day)) {
+      setSelectedDays(selectedDays.filter((d) => d !== day));
+    } else {
+      setSelectedDays([...selectedDays, day]);
+  }
+};
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
 
@@ -80,18 +99,56 @@ export default function ProfileScreen() {
               setSaved(false);
             }}
           />
+
+          {/* Divider between fields */}
+          <View style={styles.fieldDivider} />
+
+          <Text style={styles.label}>E-Mail</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your email"
+            placeholderTextColor={colors.subtext}
+            value={email}                  // Controlled input — tied to state
+            onChangeText={(text) => {     // Fires every time user types a character
+              setEmail(text);
+              setSaved(false);            // Reset saved status if they edit
+            }}
+          />
+                  
+          <View style={styles.fieldDivider} />
+          <Text style={styles.label}>Work Days</Text>
+          <View style={styles.daysRow}>
+              {days.map((day) => (
+                <TouchableOpacity
+                  key={day}
+                  style={[styles.dayBubble, selectedDays.includes(day) && styles.dayBubbleActive]}
+                  onPress={() => toggleDay(day)}
+                >
+                  <Text style={[styles.dayText, selectedDays.includes(day) && styles.dayTextActive]}>
+                    {day}
+                  </Text>
+                </TouchableOpacity>
+              ))}
         </View>
+</View>
+
+
+        </View>
+
 
         {/* Save button */}
         <TouchableOpacity style={styles.saveBtn} onPress={handleSave}>
           <Text style={styles.saveBtnText}>Save Profile</Text>
         </TouchableOpacity>
 
+
+
+
         {/* Confirmation — only visible after saving */}
         {saved && (
           <Text style={styles.savedMsg}>✅ Profile saved!</Text>
         )}
-      </View>
+    
 
       {/* About section */}
       <View style={styles.section}>
@@ -100,7 +157,7 @@ export default function ProfileScreen() {
           <Text style={styles.aboutTitle}>Iron Bloom</Text>
           <Text style={styles.aboutText}>
             Designed for women of all body types and abilities to begin and grow
-            their fitness journey — free, accessible, and at their own pace. 💚
+            their fitness journey — free, accessible, and at their own pace. 🩷
           </Text>
         </View>
       </View>
@@ -245,4 +302,33 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     opacity: 0.8,
   },
+
+  //availability calendar
+  daysRow: {
+    flexDirection: 'row', //lines them up horizontally
+    justifyContent: "space-between",
+    marginTop: 8,
+  },
+  dayBubble: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#EAF2EE',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1.5, 
+    borderColor:  'transparent',
+  },
+dayBubbleActive: {
+  backgroundColor: colors.primary,
+  borderColor: colors.primary,
+  },
+dayText: {
+  fontSize: 11,
+  fontWeight: '700',
+  color: colors.subtext,
+},
+dayTextActive: {
+  color: '#FFFFFF',
+},
 });
