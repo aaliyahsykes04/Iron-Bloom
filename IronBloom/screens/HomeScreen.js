@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
 import { WORKOUT_CATEGORIES } from '../data/mockData';
 
 const colors = {
@@ -11,11 +11,18 @@ const colors = {
   border: '#EDE8E0',
 };
 
-export default function HomeScreen({ navigation }) {
-  const featuredCategory = WORKOUT_CATEGORIES[0];
+export default function HomeScreen({ navigation, myPlan, setMyPlan, planName, setPlanName }) {
+
+  // Tracks if the plan name is being edited
+  const [editingName, setEditingName] = useState(false);
+
+  // Removes an exercise from the plan
+  const removeFromPlan = (id) => {
+    setMyPlan(myPlan.filter((ex) => ex.id !== id));
+  };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 30 }}>
+    <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
 
       {/* Header */}
       <View style={styles.header}>
@@ -24,40 +31,75 @@ export default function HomeScreen({ navigation }) {
         <Text style={styles.subtitle}>Are you ready to blossom?</Text>
       </View>
 
-      {/* Featured Category */}
+      {/* My Plan section */}
       <View style={styles.section}>
-        <Text style={styles.sectionLabel}>FEATURED</Text>
-        <TouchableOpacity
-          style={styles.featuredCard}
-          onPress={() => navigation.navigate('Workouts')}
-        >
-          <Text style={styles.featuredTitle}>{featuredCategory.title}</Text>
-          <Text style={styles.featuredMeta}>
-            {featuredCategory.groups.length} muscle groups
-          </Text>
-          <View style={styles.featuredFooter}>
-            <Text style={styles.startBtn}>Explore</Text>
-            <Text style={styles.arrow}>→</Text>
-          </View>
-        </TouchableOpacity>
-      </View>
 
-      {/* All Categories */}
-      <View style={styles.section}>
-        <Text style={styles.sectionLabel}>CATEGORIES</Text>
-        {WORKOUT_CATEGORIES.map((cat) => (
-          <TouchableOpacity
-            key={cat.id}
-            style={styles.listCard}
-            onPress={() => navigation.navigate('Workouts')}
-          >
-            <View>
-              <Text style={styles.listTitle}>{cat.title}</Text>
-              <Text style={styles.listMeta}>{cat.groups.length} groups</Text>
-            </View>
-            <Text style={styles.listArrow}>›</Text>
-          </TouchableOpacity>
-        ))}
+        {/* Plan name — tap to edit */}
+        <View style={styles.planNameRow}>
+          {editingName ? (
+            // Text input shows when editing
+            <TextInput
+              style={styles.planNameInput}
+              value={planName}
+              onChangeText={setPlanName}
+              onBlur={() => setEditingName(false)} // Saves when user taps away
+              autoFocus
+            />
+          ) : (
+            // Tapping the name lets you edit it
+            <TouchableOpacity onPress={() => setEditingName(true)}>
+              <Text style={styles.planName}>{planName} ✏️</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+
+        {/* Empty state — shown when no exercises added yet */}
+        {myPlan.length === 0 ? (
+          <View style={styles.emptyCard}>
+            <Text style={styles.emptyIcon}>💪</Text>
+            <Text style={styles.emptyTitle}>Your plan is empty</Text>
+            <Text style={styles.emptyText}>
+              Go to the Workouts tab and tap + to add exercises to your plan
+            </Text>
+            <TouchableOpacity
+              style={styles.emptyBtn}
+              onPress={() => navigation.navigate('Workouts')}
+            >
+              <Text style={styles.emptyBtnText}>Browse Workouts</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          // Plan exercises list
+          <View>
+            <Text style={styles.planCount}>{myPlan.length} exercises added</Text>
+            {myPlan.map((ex) => (
+              <View key={ex.id} style={styles.planCard}>
+                <View style={styles.planCardLeft}>
+                  <View style={styles.dot} />
+                  <View>
+                    <Text style={styles.planExName}>{ex.name}</Text>
+                    <Text style={styles.planExMeta}>{ex.sets} sets × {ex.reps} reps</Text>
+                  </View>
+                </View>
+                {/* Remove button */}
+                <TouchableOpacity
+                  style={styles.removeBtn}
+                  onPress={() => removeFromPlan(ex.id)}
+                >
+                  <Text style={styles.removeBtnText}>−</Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+
+            {/* Add more button */}
+            <TouchableOpacity
+              style={styles.addMoreBtn}
+              onPress={() => navigation.navigate('Workouts')}
+            >
+              <Text style={styles.addMoreBtnText}>+ Add More Exercises</Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
 
     </ScrollView>
@@ -66,6 +108,7 @@ export default function HomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
+
   header: {
     backgroundColor: colors.primary,
     padding: 32,
@@ -92,78 +135,140 @@ const styles = StyleSheet.create({
     color: '#A8C4B4',
     marginTop: 6,
   },
-  section: { paddingHorizontal: 20, paddingTop: 28 },
-  sectionLabel: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: colors.subtext,
-    letterSpacing: 2,
-    marginBottom: 14,
+
+  section: {
+    paddingHorizontal: 20,
+    paddingTop: 28,
   },
-  featuredCard: {
-    backgroundColor: colors.card,
-    borderRadius: 20,
-    padding: 24,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
-    elevation: 4,
+
+  // Plan name row
+  planNameRow: {
+    marginBottom: 16,
   },
-  featuredTitle: {
-    fontSize: 22,
+  planName: {
+    fontSize: 20,
     fontWeight: '700',
     color: colors.text,
+    letterSpacing: 0.2,
   },
-  featuredMeta: {
+  planNameInput: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: colors.text,
+    borderBottomWidth: 2,
+    borderBottomColor: colors.primary,
+    paddingBottom: 4,
+  },
+  planCount: {
+    fontSize: 12,
+    color: colors.subtext,
+    marginBottom: 12,
+    letterSpacing: 0.3,
+  },
+
+  // Empty state
+  emptyCard: {
+    backgroundColor: colors.card,
+    borderRadius: 20,
+    padding: 32,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
+    elevation: 2,
+  },
+  emptyIcon: { fontSize: 40, marginBottom: 14 },
+  emptyTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: colors.text,
+    marginBottom: 8,
+  },
+  emptyText: {
     fontSize: 13,
     color: colors.subtext,
-    marginTop: 6,
+    textAlign: 'center',
+    lineHeight: 20,
+    marginBottom: 20,
   },
-  featuredFooter: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 20,
-    paddingTop: 16,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
+  emptyBtn: {
+    backgroundColor: colors.primary,
+    borderRadius: 12,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
   },
-  startBtn: {
-    fontSize: 14,
+  emptyBtnText: {
+    color: '#FFFFFF',
     fontWeight: '700',
-    color: colors.primary,
+    fontSize: 14,
   },
-  arrow: {
-    fontSize: 16,
-    color: colors.primary,
-    marginLeft: 8,
-  },
-  listCard: {
+
+  // Plan exercise cards
+  planCard: {
     backgroundColor: colors.card,
     borderRadius: 14,
-    padding: 18,
+    padding: 16,
     marginBottom: 10,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 6,
     elevation: 2,
   },
-  listTitle: {
-    fontSize: 15,
+  planCardLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: colors.primary,
+    marginRight: 12,
+    opacity: 0.7,
+  },
+  planExName: {
+    fontSize: 14,
     fontWeight: '600',
     color: colors.text,
   },
-  listMeta: {
+  planExMeta: {
     fontSize: 12,
     color: colors.subtext,
-    marginTop: 3,
+    marginTop: 2,
   },
-  listArrow: {
+  removeBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: '#FDECEA',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  removeBtnText: {
+    color: '#C0392B',
     fontSize: 20,
-    color: colors.subtext,
+    fontWeight: '700',
+    lineHeight: 22,
+  },
+
+  // Add more button
+  addMoreBtn: {
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+    borderRadius: 14,
+    paddingVertical: 14,
+    alignItems: 'center',
+    marginTop: 6,
+  },
+  addMoreBtnText: {
+    color: colors.primary,
+    fontWeight: '700',
+    fontSize: 14,
   },
 });

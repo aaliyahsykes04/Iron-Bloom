@@ -1,6 +1,4 @@
-// Sets up the navigation for the app- controls how the user moves between screens
-
-import React from 'react';
+import React, { useState } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 import { Text } from 'react-native';
@@ -14,35 +12,37 @@ import ProfileScreen from '../screens/ProfileScreen';
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
 
-//Color Palette
 const colors = {
-    primary: '#2D4A3E',
-    background: '#FAF8F4',
-    tabBar: '#FFFFFF',
-    inactive: '#B0B8B4',
-    border: '#E8E2D9',
+  primary: '#2D4A3E',
+  background: '#FAF8F4',
+  tabBar: '#FFFFFF',
+  inactive: '#B0B8B4',
+  border: '#E8E2D9',
 };
 
-//WorkoutStack groups the library and detail screens together
-function WorkoutStack() {
-    return (
-        //won't show the header 
-           <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="WorkoutLibrary" component={WorkoutLibraryScreen} />
+function WorkoutStack({ myPlan, setMyPlan }) {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="WorkoutLibrary">
+        {(props) => <WorkoutLibraryScreen {...props} myPlan={myPlan} setMyPlan={setMyPlan} />}
+      </Stack.Screen>
       <Stack.Screen name="WorkoutDetail" component={WorkoutDetailScreen} />
     </Stack.Navigator>
-    );
+  );
 }
 
 export default function AppNavigator() {
+  // Shared playlist state — lives here so both Home and Library can access it
+  const [myPlan, setMyPlan] = useState([]);
+  // Shared plan name state
+  const [planName, setPlanName] = useState('My Workout Plan');
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.inactive,
-
-        // Styling the tab bar for a clean elevated look
         tabBarStyle: {
           backgroundColor: colors.tabBar,
           borderTopColor: colors.border,
@@ -50,15 +50,12 @@ export default function AppNavigator() {
           paddingBottom: 8,
           paddingTop: 6,
           height: 65,
-          // Shadow gives it that floating glass panel feel
           shadowColor: '#000',
           shadowOffset: { width: 0, height: -2 },
           shadowOpacity: 0.06,
           shadowRadius: 10,
           elevation: 10,
         },
-
-        // Emoji icons for each tab
         tabBarIcon: ({ color, size }) => {
           const icons = {
             Home: '🏠',
@@ -68,8 +65,6 @@ export default function AppNavigator() {
           };
           return <Text style={{ fontSize: size - 4 }}>{icons[route.name]}</Text>;
         },
-
-        // Tab label styling
         tabBarLabelStyle: {
           fontSize: 11,
           fontWeight: '600',
@@ -77,8 +72,24 @@ export default function AppNavigator() {
         },
       })}
     >
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Workouts" component={WorkoutStack} />
+      {/* Passing myPlan and planName as props to HomeScreen */}
+      <Tab.Screen name="Home">
+        {(props) => (
+          <HomeScreen
+            {...props}
+            myPlan={myPlan}
+            setMyPlan={setMyPlan}
+            planName={planName}
+            setPlanName={setPlanName}
+          />
+        )}
+      </Tab.Screen>
+
+      {/* Passing myPlan and setMyPlan to WorkoutStack */}
+      <Tab.Screen name="Workouts">
+        {(props) => <WorkoutStack {...props} myPlan={myPlan} setMyPlan={setMyPlan} />}
+      </Tab.Screen>
+
       <Tab.Screen name="Goals" component={GoalSettingScreen} />
       <Tab.Screen name="Profile" component={ProfileScreen} />
     </Tab.Navigator>

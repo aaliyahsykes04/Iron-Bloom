@@ -11,7 +11,7 @@ const COLORS = {
   border: '#EDE8E0',
 };
 
-export default function WorkoutLibraryScreen() {
+export default function WorkoutLibraryScreen({ navigation, myPlan, setMyPlan }) {
   // Tracks which level we are on and what data to show
   const [view, setView] = useState({ level: 'categories', data: null });
 
@@ -101,9 +101,19 @@ export default function WorkoutLibraryScreen() {
                   <Text style={styles.exerciseMeta}>{ex.sets} sets × {ex.reps} reps</Text>
                 </View>
                 {/* + button to add to plan */}
-                <TouchableOpacity style={styles.addBtn}>
-                  <Text style={styles.addBtnText}>+</Text>
-                </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[styles.addBtn, myPlan.some((e) => e.id === ex.id) && styles.addBtnAdded]}
+                    onPress={() => {
+                      // Only add if not already in the plan
+                      if (!myPlan.some((e) => e.id === ex.id)) {
+                        setMyPlan([...myPlan, ex]);
+                      }
+                    }}
+                  >
+                    <Text style={styles.addBtnText}>
+                      {myPlan.some((e) => e.id === ex.id) ? '✓' : '+'}
+                    </Text>
+                  </TouchableOpacity>
               </View>
             ))}
           </View>
@@ -231,6 +241,9 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '700',
     lineHeight: 22,
+  },
+  addBtnAdded: {
+  backgroundColor: '#7FB89A', // Lighter green when already added
   },
 });
 
