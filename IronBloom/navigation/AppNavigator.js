@@ -59,7 +59,7 @@ export default function AppNavigator() {
         },
 
         // Emoji icons for each tab
-        tabBarIcon: ({ colors, size }) => {
+        tabBarIcon: ({ color, size }) => {
           const icons = {
             Home: '🏠',
             Workouts: '💪',
