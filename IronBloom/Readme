@@ -1,0 +1,51 @@
+### App Name 
+Iron Bloom is the name of my application 
+
+### Problem Statement 
+The app solves the problem that a lot of women don't workout. 
+- mainly due to stigma that women shouldn't be 'bulk'
+- a lot of women think they can't do exercises but they were actually created with onlt the male body in mind 
+- also there are no customizable workout apps out there 
+
+
+### Target User 
+The app is for women of all ages and body types. 
+
+### Core Features 
+- Workout Custom playlist 
+- Workout Library 
+- Set Goals
+- Workout Calendar 
+
+### User Interaction Flow 
+- User opens app 
+- User creates profile in profile tab 
+- user sets a goal under the goal tab 
+- user clicks a workout routine to complete 
+- user adds workouts from library to a playlist in the home tab 
+
+### Component 
+- app
+- appnavigator 
+- homescreen - allows you to view and create a custom workout routhine
+- workoutlibraryscreen - allows you to view and practice specific exercises
+- goalsettingscreen - allows user to set a goal for themselves 
+- profilescreen - allows user to set a profile 
+
+### State and Data 
+- name 
+- age 
+- email 
+- workouts 
+- myplan 
+- selecteddays 
+- selectedcategory 
+- selectedgoal
+- workout 
+- saved 
+
+### Stretch Goal 
+- later perfect it so it has more features and so that we can actually save users 
+
+### Problems 
+- often when creating the workout playlist when i would run it the screen would be blank so i needed help debugging my program
